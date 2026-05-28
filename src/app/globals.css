@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #0a0613;
+}
+
+html, body {
+  background: var(--bg);
+  color: #f5f0ff;
+  font-family: 'Inter', sans-serif;
+  overscroll-behavior: none;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, rgba(177,74,237,0.15), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(255,78,205,0.1), transparent 60%),
+    #0a0613;
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(20, 10, 36, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(177,74,237,0.25);
+}
+
+.glow-text {
+  text-shadow: 0 0 8px rgba(255,78,205,0.8), 0 0 18px rgba(177,74,237,0.6);
+}
+
+.btn-neon {
+  @apply px-5 py-2.5 rounded-xl font-semibold tracking-wide;
+  background: linear-gradient(135deg, #b14aed, #ff4ecd);
+  box-shadow: 0 0 20px rgba(177,74,237,0.5);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-neon:active { transform: scale(0.97); }
+.btn-neon:hover { box-shadow: 0 0 30px rgba(255,78,205,0.8); }
+
+.btn-ghost {
+  @apply px-4 py-2 rounded-xl font-medium border border-white/10 bg-white/5;
+}
+
+.rarity-N { color: #a0a0a0; }
+.rarity-R { color: #4ecbff; }
+.rarity-SR { color: #c890ff; }
+.rarity-SSR { color: #ffd24e; }
+.rarity-UR { color: #ff4ecd; }
+
+.card-ur {
+  background: linear-gradient(135deg, rgba(255,78,205,0.25), rgba(177,74,237,0.25));
+  border: 1px solid rgba(255,78,205,0.6);
+  box-shadow: 0 0 25px rgba(255,78,205,0.5);
+}
+.card-ssr {
+  background: linear-gradient(135deg, rgba(255,210,78,0.2), rgba(177,74,237,0.2));
+  border: 1px solid rgba(255,210,78,0.5);
+  box-shadow: 0 0 18px rgba(255,210,78,0.4);
+}
+.card-sr { border: 1px solid rgba(200,144,255,0.4); }
+.card-r  { border: 1px solid rgba(78,203,255,0.3); }
+.card-n  { border: 1px solid rgba(255,255,255,0.1); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(177,74,237,0.4); border-radius: 4px; }
+
+/* weather */
+.rain::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: linear-gradient(transparent 0, rgba(180,200,255,0.08) 50%, transparent 100%);
+  background-size: 2px 80px;
+  animation: rain 0.6s linear infinite;
+  pointer-events: none; z-index: 1;
+}
+@keyframes rain { to { background-position: 0 80px; } }
